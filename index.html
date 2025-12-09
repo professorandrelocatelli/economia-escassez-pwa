@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Alocação Ótima - Zero Chute PWA</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header class="zero-chute-header">
+        <h1>MÉTODO ZERO CHUTE</h1>
+        <h2>Professor André Locatelli</h2>
+    </header>
+
+    <main class="container">
+        <section class="problem-section">
+            <h3>💸 Simule a Alocação do Seu Recurso Mais Escasso (Renda)</h3>
+            <p class="description">Aplique a Lei da Escassez e os Problemas Econômicos Fundamentais para decidir o destino do seu dinheiro. Se a alocação for maior que 100%, você terá que fazer escolhas (Custo de Oportunidade).</p>
+            
+            <div class="input-group">
+                <label for="rendaLiquida">Renda Líquida Mensal (após impostos):</label>
+                <input type="number" id="rendaLiquida" placeholder="Ex: 5000" min="0" required>
+            </div>
+
+            <div class="input-group">
+                <label for="pctSeguranca">1. O QUE ALOCAR: Segurança/Dívidas (Reserva, Quitação de Dívidas, etc.) - % da Renda</label>
+                <input type="number" id="pctSeguranca" placeholder="Ex: 30" min="0" max="100" required>
+            </div>
+
+            <div class="input-group">
+                <label for="pctFuturo">2. PARA QUEM ALOCAR: Investimentos de Longo Prazo (Aposentadoria, Metas Grandes) - % da Renda</label>
+                <input type="number" id="pctFuturo" placeholder="Ex: 20" min="0" max="100" required>
+            </div>
+
+            <div class="input-group">
+                <label for="pctPresente">3. COMO ALOCAR: Lazer/Qualidade de Vida (Consumo, Assinaturas, Gastos do dia) - % da Renda</label>
+                <input type="number" id="pctPresente" placeholder="Ex: 10" min="0" max="100" required>
+            </div>
+
+            <button id="btnCalcular">🎯 Gerar Plano Zero Chute</button>
+        </section>
+
+        <section class="result-area" id="resultArea" style="display:none;">
+            <h3>📊 Resultado da Alocação Ótima</h3>
+            <div class="result-grid">
+                <div class="result-box">
+                    <span>Renda Líquida (R$)</span>
+                    <p id="resRenda"></p>
+                </div>
+                <div class="result-box total-box">
+                    <span>Alocação Total Planejada (%)</span>
+                    <p id="resTotalPct"></p>
+                </div>
+                <div class="result-box saldo-box">
+                    <span>Saldo do Chute (R$)</span>
+                    <p id="resSaldoChute"></p>
+                </div>
+            </div>
+
+            <div class="alocacao-detalhada">
+                <h4>Detalhamento por Necessidade Econômica</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Necessidade</th>
+                            <th>% Alocado</th>
+                            <th>Valor (R$)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Segurança/Dívidas</td>
+                            <td id="detPctSeguranca"></td>
+                            <td id="detValSeguranca"></td>
+                        </tr>
+                        <tr>
+                            <td>Invest. Longo Prazo</td>
+                            <td id="detPctFuturo"></td>
+                            <td id="detValFuturo"></td>
+                        </tr>
+                        <tr>
+                            <td>Lazer/Qualidade de Vida</td>
+                            <td id="detPctPresente"></td>
+                            <td id="detValPresente"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="message" id="resMensagem"></p>
+            
+            <div class="action-buttons">
+                <button id="btnCopiar">Copiar Resultado</button>
+                <button id="btnBaixar">Baixar Resultado em .TXT</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="zero-chute-footer">
+        <a href="https://wa.me/5534991908166" target="_blank" class="contact-button whatsapp">
+            <i class="fab fa-whatsapp"></i> Contato WhatsApp
+        </a>
+        <a href="https://www.youtube.com/@ProfessorAndr%C3%A9Locatelli" target="_blank" class="contact-button youtube">
+            <i class="fab fa-youtube"></i> Canal do YouTube
+        </a>
+        <p>Criado por André Augusto Locatelli</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+    <script>
+        // Registro do Service Worker para PWA (funcionalidade offline)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registrado com sucesso:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Falha no registro do ServiceWorker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
